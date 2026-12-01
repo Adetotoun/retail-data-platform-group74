@@ -1,5 +1,6 @@
 from sqlalchemy import text
 from src.config import get_config
+from src.config import get_warehouse_config
 from src.db import create_db_engine
 from src.extract import extract_table
 from src.extract import extract_in_chunks
@@ -103,7 +104,7 @@ def main():
 
     finally:
         engine.dispose()"""
-    try:
+    """try:
             with engine.connect() as connection:
                 
                 total_records = 0
@@ -137,7 +138,27 @@ def main():
             raise
     
     finally:
-            engine.dispose()
+            engine.dispose()"""
+
+    try:
+        with engine.connect() as connection:
+
+            query = text("SELECT current_database()")
+
+            result = connection.execute(query)
+
+            database_name = result.scalar()
+
+            print("Warehouse connection successful!")
+            print(f"Connected database: {database_name}")
+
+    except Exception as error:
+        print("Warehouse connection failed.")
+        print(f"Error: {error}")
+        raise
+
+    finally:
+        engine.dispose()
 
 if __name__ == "__main__":
     main()

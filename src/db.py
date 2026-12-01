@@ -5,12 +5,12 @@ def create_db_engine(config):
 
     connection_url = URL.create(
         drivername="postgresql+psycopg2",
-        username=config["SOURCE_DB_USER"],
-        password=config["SOURCE_DB_PASSWORD"],
-        host=config["SOURCE_DB_HOST"],
-        port=int(config["SOURCE_DB_PORT"]),
-        database=config["SOURCE_DB_NAME"],
-        query={"sslmode": "require"}
+        username=config["username"],
+        password=config["password"],
+        host=config["host"],
+        port=int(config["port"]),
+        database=config["database"],
+        query=config.get("query", {})
     )
 
     return create_engine(
