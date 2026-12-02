@@ -29,7 +29,7 @@ def extract_table(connection, table_name):
     return df
 
 
-def extract_in_chunks(connection, table_name, chunk_size=1000):
+def extract_table_in_chunks(connection, table_name, chunk_size=1000):
 
     validate_table_name(table_name)
 

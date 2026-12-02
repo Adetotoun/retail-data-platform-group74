@@ -1,164 +1,91 @@
-from sqlalchemy import text
-from src.config import get_config
-from src.config import get_warehouse_config
+
+from src.config import get_config, get_warehouse_config
 from src.db import create_db_engine
-from src.extract import extract_table
-from src.extract import extract_in_chunks
-from src.extract import extract_incremental
-from src.extract import extract_incremental_in_chunks
+from src.extract import (
+    extract_table,
+    extract_table_in_chunks
+)
+from src.load import load_table
+
 
 def main():
-    config = get_config()
-    engine = create_db_engine(config)
+    source_config = get_config()
+    warehouse_config = get_warehouse_config()
 
-    """source_tables = [
-        "categories",
-        "customers",
-        "addresses",
-        "products",
-        "orders",
-        "order_items",
-        "payments"
-    ]
+    source_engine = create_db_engine(source_config)
+    warehouse_engine = create_db_engine(warehouse_config)
 
     try:
-        with engine.connect() as connection:
+        with source_engine.connect() as source_connection:
 
-            for table in source_tables:
+            with warehouse_engine.begin() as warehouse_connection:
 
-                df = extract_table(connection, table)
+                tables = [
+                    "categories",
+                    "addresses",
+                    "products",
+                    "orders",
+                    "payments"
+                ]
 
-                print(f"{table}: {len(df)} records extracted")
+                for table in tables:
 
-    except Exception as error:
-        print("Data extraction failed.")
-        print(f"Error: {error}")
-        raise
+                    df = extract_table(
+                        source_connection,
+                        table
+                    )
 
-    finally:
-        engine.dispose()"""
+                    print(
+                        f"{table}: {len(df)} records extracted"
+                    )
 
-    """try:
-        with engine.connect() as connection:
+                    load_table(
+                        df,
+                        table,
+                        warehouse_connection
+                    )
 
-            total_records = 0
-            chunk_number = 0
+                print("\nExtracting order_items in chunks...")
 
-            chunks = extract_in_chunks(
-                connection,
-                "order_items",
-                chunk_size=1000
-            )
-
-            for chunk in chunks:
-
-                chunk_number += 1
-                records = len(chunk)
-                total_records += records
-
-                print(
-                    f"Chunk {chunk_number}: "
-                    f"{records} records extracted"
-                )
-
-            print("\nChunked extraction successful!")
-            print(f"Total records: {total_records}")
-
-    except Exception as error:
-        print("Data extraction failed.")
-        print(f"Error: {error}")
-        raise
-
-    finally:
-        engine.dispose()"""
-
-    """last_updated_at = "2026-11-01 00:00:00+00:00"
-
-    incremental_tables = [
-        "customers",
-        "addresses",
-        "orders",
-        "order_items",
-        "payments"
-    ]
-
-    try:
-        with engine.connect() as connection:
-
-            for table in incremental_tables:
-
-                df = extract_incremental(
-                    connection,
-                    table,
-                    last_updated_at
-                )
-
-                print(f"{table}: {len(df)} records extracted")
-
-        print("\nIncremental extraction completed!")
-
-    except Exception as error:
-        print("Incremental extraction failed.")
-        print(f"Error: {error}")
-        raise
-
-    finally:
-        engine.dispose()"""
-    """try:
-            with engine.connect() as connection:
-                
-                total_records = 0
-                chunk_number = 0
-                last_updated_at = "2026-11-01 00:00:00+00:00"
-    
-                chunks = extract_incremental_in_chunks(
-                    connection,
+                chunks = extract_table_in_chunks(
+                    source_connection,
                     "order_items",
-                    last_updated_at,
-                    chunk_size=100
+                    chunk_size=1000
                 )
-    
-                for chunk in chunks:
-    
-                    chunk_number += 1
-                    records = len(chunk)
-                    total_records += records
-    
+
+                total_records = 0
+
+                for chunk_number, chunk in enumerate(chunks, start=1):
+
                     print(
                         f"Chunk {chunk_number}: "
-                        f"{records} records extracted"
+                        f"{len(chunk)} records extracted"
                     )
-    
-                print("\nChunked extraction successful!")
-                print(f"Total records: {total_records}")
-    
-    except Exception as error:
-            print("Data extraction failed.")
-            print(f"Error: {error}")
-            raise
-    
-    finally:
-            engine.dispose()"""
 
-    try:
-        with engine.connect() as connection:
+                    load_table(
+                        chunk,
+                        "order_items",
+                        warehouse_connection
+                    )
 
-            query = text("SELECT current_database()")
+                    total_records += len(chunk)
 
-            result = connection.execute(query)
+                print(
+                    f"Total order_items records loaded: "
+                    f"{total_records}"
+                )
 
-            database_name = result.scalar()
-
-            print("Warehouse connection successful!")
-            print(f"Connected database: {database_name}")
+        print("\nInitial full load completed successfully!")
 
     except Exception as error:
-        print("Warehouse connection failed.")
+        print("Data pipeline failed.")
         print(f"Error: {error}")
         raise
 
     finally:
-        engine.dispose()
+        source_engine.dispose()
+        warehouse_engine.dispose()
+
 
 if __name__ == "__main__":
     main()
