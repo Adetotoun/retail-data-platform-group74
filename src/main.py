@@ -25,7 +25,8 @@ def main():
                     "addresses",
                     "products",
                     "orders",
-                    "payments"
+                    "payments",
+                    "customers"
                 ]
 
                 for table in tables:
