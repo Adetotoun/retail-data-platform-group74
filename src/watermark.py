@@ -89,3 +89,21 @@ def get_max_updated_at(df):
         return None
 
     return df["updated_at"].max()
+
+def get_safe_watermark(df, current_time):
+    if df.empty:
+        return None
+
+    valid_records = df[df["updated_at"] <= current_time]
+
+    if valid_records.empty:
+        return None
+
+    return valid_records["updated_at"].max()
+
+def get_source_current_time(connection):
+    query = text("SELECT CURRENT_TIMESTAMP")
+
+    result = connection.execute(query)
+
+    return result.scalar_one()

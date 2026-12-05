@@ -63,11 +63,11 @@ def extract_incremental(connection, table_name, last_updated_at):
     return df
 
 def extract_incremental_in_chunks(
-    connection,
-    table_name,
-    last_updated_at,
-    chunk_size=1000
-):
+        connection,
+        table_name,
+        last_updated_at,
+        chunk_size=1000
+    ):
 
     validate_table_name(table_name)
 
