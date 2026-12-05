@@ -6,15 +6,16 @@ load_dotenv(override=True)
 def get_config():
 
     config = {
-        "SOURCE_DB_HOST": os.getenv("SOURCE_DB_HOST"),
-        "SOURCE_DB_PORT": os.getenv("SOURCE_DB_PORT", "5432"),
-        "SOURCE_DB_NAME": os.getenv("SOURCE_DB_NAME"),
-        "SOURCE_DB_USER": os.getenv("SOURCE_DB_USER"),
-        "SOURCE_DB_PASSWORD": os.getenv("SOURCE_DB_PASSWORD"),
-        "SOURCE_DB_SCHEMA": os.getenv("SOURCE_DB_SCHEMA", "shop")
+        "host": os.getenv("SOURCE_DB_HOST"),
+        "port": os.getenv("SOURCE_DB_PORT", "5432"),
+        "database": os.getenv("SOURCE_DB_NAME"),
+        "username": os.getenv("SOURCE_DB_USER"),
+        "password": os.getenv("SOURCE_DB_PASSWORD"),
+        "schema": os.getenv("SOURCE_DB_SCHEMA", "shop"),
+        "query": {"sslmode": "require"}
     }
 
-    required = ["SOURCE_DB_HOST", "SOURCE_DB_NAME", "SOURCE_DB_USER", "SOURCE_DB_PASSWORD" ]
+    required = ["host", "database", "username", "password"]
 
     missing = [
         key for key in required if not config[key]
@@ -23,6 +24,27 @@ def get_config():
     if missing:
         raise ValueError(
             "Missing environment variable(s): " + ", ".join(missing)
+        )
+
+    return config
+
+def get_warehouse_config():
+    config = {
+        "host": os.getenv("WAREHOUSE_DB_HOST"),
+        "port": os.getenv("WAREHOUSE_DB_PORT", "5432"),
+        "database": os.getenv("WAREHOUSE_DB_NAME"),
+        "username": os.getenv("WAREHOUSE_DB_USER"),
+        "password": os.getenv("WAREHOUSE_DB_PASSWORD"),
+        "query": {}
+    }
+
+    required = ["host", "database", "username", "password"]
+
+    missing = [key for key in required if not config[key]]
+
+    if missing:
+        raise ValueError(
+            "Missing warehouse environment variable(s): " + ", ".join(missing)
         )
 
     return config

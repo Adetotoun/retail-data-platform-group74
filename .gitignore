@@ -20,3 +20,6 @@ Thumbs.db
 dbt_project/target/
 dbt_project/logs/
 dbt_project/dbt_packages/
+
+main-copy.py
+load-copy.py
