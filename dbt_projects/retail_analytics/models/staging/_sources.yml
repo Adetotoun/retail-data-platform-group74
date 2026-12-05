@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: retail_source
+    description: "Raw retail data loaded from Supabase into the local PostgreSQL warehouse."
+    schema: staging
+
+    tables:
+      - name: categories
+      - name: customers
+      - name: addresses
+      - name: products
+      - name: orders
+      - name: order_items
+      - name: payments
