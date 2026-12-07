@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: stg_payments
+    description: "Staging model for customer payment records."
+
+    columns:
+      - name: payment_id
+        description: "Unique identifier for each payment."
+        data_tests:
+          - unique
+          - not_null

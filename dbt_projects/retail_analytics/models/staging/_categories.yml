@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: stg_categories
+    description: "Staging model for product categories."
+
+    columns:
+      - name: category_id
+        description: "Unique identifier for each category."
+        data_tests:
+          - unique
+          - not_null
