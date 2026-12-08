@@ -1,4 +1,5 @@
 from sqlalchemy import text
+from src.logger import logger
 
 def create_watermark_table(connection):
 
@@ -14,7 +15,7 @@ def create_watermark_table(connection):
 
     connection.execute(query)
 
-    print("Watermark table is ready.")
+    logger.info("Watermark table is ready.")
 
 
 def get_last_watermark(connection, table_name):
@@ -59,7 +60,7 @@ def save_watermark(connection, table_name, last_updated_at):
         }
     )
 
-    print(f"Watermark saved for {table_name}")
+    logger.info(f"Watermark saved for {table_name}")
 
 def get_latest_updated_at(connection, table_name):
 

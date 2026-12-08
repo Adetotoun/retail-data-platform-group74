@@ -2,6 +2,8 @@ import pandas as pd
 from sqlalchemy import MetaData, Table
 from sqlalchemy.dialects.postgresql import insert
 
+from src.logger import logger
+
 TABLE_PRIMARY_KEYS = {
     "categories": "category_id",
     "customers": "customer_id",
@@ -20,7 +22,7 @@ def load_table(df, table_name, connection, schema="staging",
         raise ValueError(f"Unsupported table: {table_name}")
     
     if df.empty:
-        print(f"No records to load into {schema}.{table_name}")
+        logger.info(f"No records to load into {schema}.{table_name}")
         return 0
 
     primary_key = TABLE_PRIMARY_KEYS[table_name]
@@ -60,7 +62,7 @@ def load_table(df, table_name, connection, schema="staging",
             batch
         )
 
-    print(
+    logger.info(
         f"Successfully upserted {len(records)} records "
         f"into {schema}.{table_name}"
     )
