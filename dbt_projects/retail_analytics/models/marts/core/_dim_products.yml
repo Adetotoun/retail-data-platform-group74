@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: dim_products
+    description: "Product dimension enriched with category information."
+
+    columns:
+      - name: product_id
+        description: "Unique product identifier."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_name
+        data_tests:
+          - not_null
+
+      - name: category_id
+        data_tests:
+          - not_null
+
+      - name: category_name
+        data_tests:
+          - not_null
+
+      - name: unit_price
+        data_tests:
+          - not_null

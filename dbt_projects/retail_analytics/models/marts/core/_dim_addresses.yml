@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: dim_addresses
+    description: "Address dimension containing one record per customer address, linked to canonical customer identities."
+
+    columns:
+      - name: address_id
+        description: "Unique address identifier."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: "Original customer identifier from the source."
+        data_tests:
+          - not_null
+
+      - name: canonical_customer_id
+        description: "Canonical customer identifier after deduplication."
+        data_tests:
+          - not_null
+
+      - name: address_line
+        data_tests:
+          - not_null
+
+      - name: city
+        data_tests:
+          - not_null
+
+      - name: country
+        data_tests:
+          - not_null
