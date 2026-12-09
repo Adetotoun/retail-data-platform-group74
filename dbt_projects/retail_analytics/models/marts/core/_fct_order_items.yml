@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: fct_order_items
+    description: "Order-item fact table containing one record per individual order line."
+
+    columns:
+      - name: order_item_id
+        description: "Unique order-item identifier."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: "Identifier of the order containing this item."
+        data_tests:
+          - not_null
+
+      - name: product_id
+        description: "Identifier of the purchased product."
+        data_tests:
+          - not_null
+
+      - name: quantity
+        data_tests:
+          - not_null
+
+      - name: unit_price
+        data_tests:
+          - not_null
+
+      - name: gross_amount
+        data_tests:
+          - not_null
+
+      - name: net_amount
+        data_tests:
+          - not_null

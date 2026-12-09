@@ -1,5 +1,6 @@
 import os 
 from dotenv import load_dotenv
+from src.logger import logger
 
 load_dotenv(override=True)
 
@@ -26,6 +27,8 @@ def get_config():
             "Missing environment variable(s): " + ", ".join(missing)
         )
 
+    logger.info("Source database configuration loaded successfully")
+
     return config
 
 def get_warehouse_config():
@@ -46,6 +49,8 @@ def get_warehouse_config():
         raise ValueError(
             "Missing warehouse environment variable(s): " + ", ".join(missing)
         )
+
+    logger.info("Warehouse database configuration loaded successfully")
 
     return config
 

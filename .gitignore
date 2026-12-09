@@ -24,3 +24,5 @@ dbt_project/dbt_packages/
 main-copy.py
 load-copy.py
 main-copy2.py
+main-copy3.py
+db-copy.py

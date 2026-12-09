@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: fct_payments
+    description: "Payment fact table containing one record per payment transaction or attempt."
+
+    columns:
+      - name: payment_id
+        description: "Unique payment transaction identifier."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: "Identifier of the order associated with the payment."
+        data_tests:
+          - not_null
+
+      - name: payment_method
+        data_tests:
+          - not_null
+
+      - name: payment_status
+        data_tests:
+          - not_null
+
+      - name: amount
+        data_tests:
+          - not_null

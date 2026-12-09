@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_addresses
+    description: "Staging model for customer addresses."
+
+    columns:
+      - name: address_id
+        description: "Unique identifier for each address."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: "Identifier of the customer associated with the address."
+        data_tests:
+          - not_null

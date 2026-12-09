@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: map_customer_identity
+    description: "Maps original customer IDs to canonical customer identities."
+
+    columns:
+      - name: customer_id
+        description: "Original customer ID."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: canonical_customer_id
+        description: "Canonical customer ID assigned to each original record."
+        data_tests:
+          - not_null
+
+      - name: is_duplicate
+        description: "Indicates whether the original customer ID maps to another customer ID."
+        data_tests:
+          - not_null

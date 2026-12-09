@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Staging model for customer records."
+
+    columns:
+      - name: customer_id
+        description: "Unique identifier for each customer."
+        data_tests:
+          - unique
+          - not_null

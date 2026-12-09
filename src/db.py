@@ -1,5 +1,5 @@
 from sqlalchemy import create_engine, URL
-
+from src.logger import logger
 
 def create_db_engine(config):
 
@@ -13,7 +13,11 @@ def create_db_engine(config):
         query=config.get("query", {})
     )
 
-    return create_engine(
-        connection_url,
-        pool_pre_ping=True
+    engine = create_engine(
+    connection_url,
+    pool_pre_ping=True
     )
+
+    logger.info(f"Database engine created successfully for {config['database']}")
+
+    return engine

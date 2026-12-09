@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: stg_order_items
+    description: "Staging model for individual items within customer orders."
+
+    columns:
+      - name: order_item_id
+        description: "Unique identifier for each order item."
+        data_tests:
+          - unique
+          - not_null

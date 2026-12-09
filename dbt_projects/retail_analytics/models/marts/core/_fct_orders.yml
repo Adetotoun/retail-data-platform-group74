@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "Order fact table containing one record per order."
+
+    columns:
+      - name: order_id
+        description: "Unique order identifier."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: canonical_customer_id
+        description: "Canonical customer identifier."
+        data_tests:
+          - not_null
+
+      - name: shipping_address_id
+        description: "Shipping address identifier."
+        data_tests:
+          - not_null
+
+      - name: order_date_id
+        description: "Date dimension key for the order date."
+        data_tests:
+          - not_null
+
+      - name: order_status
+        data_tests:
+          - not_null
+
+      - name: order_total
+        data_tests:
+          - not_null
