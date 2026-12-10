@@ -23,7 +23,11 @@ SELECT
     TO_CHAR(o.order_date::date, 'YYYYMMDD')::INTEGER AS order_date_id,
     o.order_date,
 
-    LOWER(TRIM(o.status)) AS order_status,
+    CASE
+    WHEN LOWER(TRIM(o.status)) IN ('completed', 'complete')
+        THEN 'completed'
+    ELSE LOWER(TRIM(o.status))
+    END AS order_status,
 
     o.total_amount AS order_total,
 
