@@ -60,6 +60,17 @@ The resulting reporting tables provide structured datasets for business analysis
 
 The data ingestion layer is implemented in Python and uses SQLAlchemy and pandas to extract and load data between PostgreSQL databases.
 
+### ELT Implementation Choice: Python and dbt
+
+This project implements an ELT (Extract, Load, Transform) architecture using a custom Python pipeline and dbt rather than an orchestration or ingestion platform such as Airbyte.
+
+**Why Python was chosen**
+
+- It provides greater control over extraction logic and incremental loading.
+- It allows custom implementation of watermark management and UPSERT operations.
+- It supports chunked extraction for larger tables, such as `order_items`.
+- It provides an opportunity to demonstrate practical Python, SQLAlchemy, and database engineering skills.
+
 Key pipeline features include:
 
 - **Full Data Extraction:** Loads reference tables such as categories and products.
@@ -69,14 +80,16 @@ Key pipeline features include:
 - **Upsert Loading:** Inserts new records and updates existing records using primary keys to avoid duplicate records.
 - **Logging:** Records pipeline execution details, warnings, and errors in both the console and a log file.
 
-### Pipeline Execution
+**How to run the pipeline**
 
-Run the pipeline from the project root:
+The ELT pipeline is executed from the project root directory using:
 
 ```bash
 python -m src.main
 ```
-The pipeline extracts data from the Supabase source database and loads it into the local PostgreSQL warehouse.
+
+The pipeline connects to the Supabase PostgreSQL source, extracts the required data, and loads it into the local PostgreSQL data warehouse.
+
 ## Data Transformation with dbt
 
 dbt Core is used to transform raw data in the warehouse's `staging` schema into structured, analytics-ready datasets in the `analytics` schema.
@@ -109,6 +122,16 @@ dbt docs generate
 ```
 
 The project uses dbt tests to validate data quality, including uniqueness and not-null constraints.
+
+### Dimensional Modelling: Grain and Design Decisions
+
+**Fact table grain**
+
+Each row in `fct_orders` represents one individual customer order, while each row in `fct_order_items` represents one product line within an order. Each row in `fct_payments` represents one payment transaction or payment record associated with an order.
+
+**Design decision**
+
+I separated orders, order items, and payments into different fact tables because they represent different business processes and have different levels of detail. This prevents double-counting when analysing order values, product sales, and payment activity.
 
 ## Data Quality and Validation
 
