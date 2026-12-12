@@ -1,4 +1,7 @@
-question 1
+-- QUESTION 1: Monthly Revenue and Previous Month Comparison
+-- Revenue definition: completed orders only.
+-- December 2026 is a partial month.
+
 WITH monthly_revenue AS (
     SELECT
         DATE_TRUNC('month', order_date)::DATE AS revenue_month,
@@ -43,7 +46,54 @@ SELECT
 FROM revenue_comparison
 ORDER BY revenue_month;
 
-question 2
+
+-- QUESTION 2: Top 5 Products by Revenue Within Each Category
+-- Revenue is calculated using net_amount (after discounts).
+-- RANK() identifies the highest-revenue products within each category.
+WITH product_revenue AS (
+    SELECT
+        p.category_name,
+        p.product_id,
+        p.product_name,
+        SUM(oi.quantity) AS units_sold,
+        SUM(oi.net_amount) AS total_revenue
+    FROM analytics.fct_order_items oi
+    INNER JOIN analytics.dim_products p
+        ON oi.product_id = p.product_id
+    GROUP BY
+        p.category_name,
+        p.product_id,
+        p.product_name
+),
+
+ranked_products AS (
+    SELECT
+        category_name,
+        product_id,
+        product_name,
+        units_sold,
+        total_revenue,
+
+        RANK() OVER (
+            PARTITION BY category_name
+            ORDER BY total_revenue DESC
+        ) AS product_rank
+
+    FROM product_revenue
+)
+
+SELECT *
+FROM ranked_products
+WHERE product_rank <= 5
+ORDER BY category_name, product_rank;
+
+
+-- QUESTION 3: Customer Lifetime Value and Customer Segmentation
+-- Lifetime value is based on completed orders.
+-- Duplicate customer records are consolidated using canonical_customer_id.
+-- NTILE(3) divides customers into Gold, Silver and Bronze tiers.
+-- Customers with no completed orders are retained with a lifetime value of zero.
+
 WITH customer_revenue AS (
     SELECT
         canonical_customer_id,
@@ -89,45 +139,12 @@ SELECT
 FROM customer_tiers
 ORDER BY lifetime_value DESC;
 
-question 3
-WITH product_revenue AS (
-    SELECT
-        p.category_name,
-        p.product_id,
-        p.product_name,
-        SUM(oi.quantity) AS units_sold,
-        SUM(oi.net_amount) AS total_revenue
-    FROM analytics.fct_order_items oi
-    INNER JOIN analytics.dim_products p
-        ON oi.product_id = p.product_id
-    GROUP BY
-        p.category_name,
-        p.product_id,
-        p.product_name
-),
 
-ranked_products AS (
-    SELECT
-        category_name,
-        product_id,
-        product_name,
-        units_sold,
-        total_revenue,
+-- QUESTION 4: Payment Success Rate by Payment Method
+-- Success rate = successful payments / (successful + failed payments) * 100.
+-- Pending and refunded payments are excluded from the success-rate denominator.
+-- Pending and refunded payments are reported separately.
 
-        RANK() OVER (
-            PARTITION BY category_name
-            ORDER BY total_revenue DESC
-        ) AS product_rank
-
-    FROM product_revenue
-)
-
-SELECT *
-FROM ranked_products
-WHERE product_rank <= 5
-ORDER BY category_name, product_rank;
-
-question 4
 SELECT
     payment_method,
 
@@ -165,7 +182,13 @@ FROM analytics.fct_payments
 GROUP BY payment_method
 ORDER BY success_rate_percentage DESC;
 
-question 5
+
+-- QUESTION 5: New vs Returning Customers Each Month
+-- New customers are those making their first completed purchase in that month.
+-- Returning customers purchased in an earlier month and purchased again.
+-- canonical_customer_id is used to consolidate duplicate customer identities.
+-- Customers are counted once per month, regardless of their number of orders.
+
 WITH first_purchase AS (
     SELECT
         canonical_customer_id,

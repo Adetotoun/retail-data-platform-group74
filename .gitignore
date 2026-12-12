@@ -17,9 +17,10 @@ logs/*.log
 Thumbs.db
 
 # dbt generated files
-dbt_project/target/
-dbt_project/logs/
-dbt_project/dbt_packages/
+# dbt generated files
+dbt_projects/retail_analytics/target/
+dbt_projects/retail_analytics/logs/
+dbt_projects/retail_analytics/dbt_packages/
 
 main-copy.py
 load-copy.py
