@@ -22,13 +22,12 @@ These business questions are addressed through SQL analysis and reusable dbt rep
 
 The platform follows a simple data engineering architecture consisting of three main stages:
 
-1. **Source:** Retail operational data is stored in a Supabase-hosted PostgreSQL database under the `shop` schema.
-2. **Data Ingestion and Storage:** A Python ETL pipeline extracts data from the source database and loads it into a local PostgreSQL data warehouse. Raw data is stored in the `staging` schema.
-3. **Data Transformation and Analytics:** dbt transforms the staged data into intermediate models, dimensional models, and reporting tables within the `analytics` schema.
+1. **Source:** Retail operational data is stored in a Supabase-hosted PostgreSQL database under the shop schema.
+2. **Data Ingestion and Storage:** A Python ETL pipeline extracts data from the source database and loads it into a local PostgreSQL data warehouse. Raw data is stored in the staging schema.
+3. **Data Transformation and Analytics:** dbt transforms the staged data into intermediate models, dimensional models, and reporting tables within the analytics schema.
 
 ### Architecture Flow
 
-```text
 Supabase PostgreSQL
         |
         v
@@ -53,7 +52,7 @@ Supabase PostgreSQL
         |
         v
  Reporting Data Marts
-```
+
 The resulting reporting tables provide structured datasets for business analysis and downstream reporting tools.
 
 ## Data Ingestion Pipeline
@@ -74,8 +73,8 @@ This project implements an ELT (Extract, Load, Transform) architecture using a c
 Key pipeline features include:
 
 - **Full Data Extraction:** Loads reference tables such as categories and products.
-- **Incremental Extraction:** Uses the `updated_at` timestamp to identify records that have changed since the previous successful load.
-- **Watermark Management:** Stores extraction progress in a control table (`control.watermarks`) to support incremental processing.
+- **Incremental Extraction:** Uses the updated_at timestamp to identify records that have changed since the previous successful load.
+- **Watermark Management:** Stores extraction progress in a control table (control.watermarks) to support incremental processing.
 - **Chunked Extraction:** Processes large tables such as order items in manageable batches.
 - **Upsert Loading:** Inserts new records and updates existing records using primary keys to avoid duplicate records.
 - **Logging:** Records pipeline execution details, warnings, and errors in both the console and a log file.
@@ -84,15 +83,14 @@ Key pipeline features include:
 
 The ELT pipeline is executed from the project root directory using:
 
-```bash
+`
 python -m src.main
-```
 
 The pipeline connects to the Supabase PostgreSQL source, extracts the required data, and loads it into the local PostgreSQL data warehouse.
 
 ## Data Transformation with dbt
 
-dbt Core is used to transform raw data in the warehouse's `staging` schema into structured, analytics-ready datasets in the `analytics` schema.
+dbt Core is used to transform raw data in the warehouse's staging schema into structured, analytics-ready datasets in the `analytics` schema.
 
 The transformation layer is organised into four levels:
 
@@ -105,21 +103,15 @@ The transformation layer is organised into four levels:
 
 Run the following commands from the dbt project directory:
 
-```bash
 dbt run
-```
 
 Build models and execute their associated data quality tests:
 
-```bash
 dbt build
-```
 
 Generate dbt documentation:
 
-```bash
 dbt docs generate
-```
 
 The project uses dbt tests to validate data quality, including uniqueness and not-null constraints.
 
@@ -135,7 +127,7 @@ Attached is an image of the ternimal error message that indicated incorrect ware
 
 **Fact table grain**
 
-Each row in `fct_orders` represents one individual customer order, while each row in `fct_order_items` represents one product line within an order. Each row in `fct_payments` represents one payment transaction or payment record associated with an order.
+Each row in fct_orders represents one individual customer order, while each row in fct_order_items represents one product line within an order. Each row in fct_payments represents one payment transaction or payment record associated with an order.
 
 **Design decision**
 
@@ -234,25 +226,19 @@ Before running the project, ensure you have:
 
 ### 1. Clone the Repository
 
-```bash
 git clone https://github.com/Adetotoun/retail-data-platform-group74.git
 cd retail-data-platform-group74
-```
 
 ### 2. Create and Activate a Virtual Environment
 
 On Windows PowerShell:
 
-```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-```
 
 ### 3. Install Python Dependencies
 
-```bash
 pip install -r requirements.txt
-```
 
 ### 4. Configure Environment Variables
 
@@ -264,51 +250,40 @@ Provide your own Supabase source database and local PostgreSQL warehouse credent
 
 From the project root:
 
-```bash
 python -m src.main
-```
 
 ### 6. Install dbt
 
 Install dbt Core and the PostgreSQL adapter:
 
-```bash
 pip install dbt-core==1.12.8 dbt-postgres==1.11.0
-```
+
 ### 7. Configure dbt
 
-Configure the `retail_analytics` profile in `~/.dbt/profiles.yml`.
+Configure the retail_analytics` profile in ~/.dbt/profiles.yml.
 
 The profile should use:
-- **Profile name:** `retail_analytics`
-- **Target:** `dev`
-- **Database:** `retail_dw`
-- **Schema:** `analytics`
+- **Profile name:** retail_analytics
+- **Target:** dev
+- **Database:** retail_dw
+- **Schema:** analytics
 
 Provide the connection details and credentials for your local PostgreSQL warehouse. Keep this file outside the Git repository and never commit database passwords.
 
 Before running transformations, verify the connection:
 
-```bash
 dbt debug
-```
 
 ### 8. Run dbt Transformations
 
 Navigate to the dbt project directory:
 
-```bash
 cd dbt_projects/retail_analytics
-```
 
 Build the models and run the associated tests:
 
-```bash
 dbt build
-```
 
 Generate the dbt documentation:
 
-```bash
 dbt docs generate
-```
