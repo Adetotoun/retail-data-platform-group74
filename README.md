@@ -123,6 +123,14 @@ dbt docs generate
 
 The project uses dbt tests to validate data quality, including uniqueness and not-null constraints.
 
+### Error Handling (Incorrect Password)
+
+Attached is an image of the ternimal error message that indicated incorrect warehouse password for the local warehouse connection which prompted the need to correct the warehouse password that resulted to succesful connection of the pipeline to the warehouse.
+
+![dbt lineage graph](docs/images/password_error.png)
+
+![dbt lineage graph](docs/images/password_correction.png)
+
 ### Dimensional Modelling: Grain and Design Decisions
 
 **Fact table grain**

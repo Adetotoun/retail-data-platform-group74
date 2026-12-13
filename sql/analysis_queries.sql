@@ -1,6 +1,4 @@
 -- QUESTION 1: Monthly Revenue and Previous Month Comparison
--- Revenue definition: completed orders only.
--- December 2026 is a partial month.
 
 WITH monthly_revenue AS (
     SELECT
@@ -46,10 +44,8 @@ SELECT
 FROM revenue_comparison
 ORDER BY revenue_month;
 
-
 -- QUESTION 2: Top 5 Products by Revenue Within Each Category
--- Revenue is calculated using net_amount (after discounts).
--- RANK() identifies the highest-revenue products within each category.
+
 WITH product_revenue AS (
     SELECT
         p.category_name,
@@ -89,10 +85,6 @@ ORDER BY category_name, product_rank;
 
 
 -- QUESTION 3: Customer Lifetime Value and Customer Segmentation
--- Lifetime value is based on completed orders.
--- Duplicate customer records are consolidated using canonical_customer_id.
--- NTILE(3) divides customers into Gold, Silver and Bronze tiers.
--- Customers with no completed orders are retained with a lifetime value of zero.
 
 WITH customer_revenue AS (
     SELECT
@@ -140,10 +132,7 @@ FROM customer_tiers
 ORDER BY lifetime_value DESC;
 
 
--- QUESTION 4: Payment Success Rate by Payment Method
--- Success rate = successful payments / (successful + failed payments) * 100.
--- Pending and refunded payments are excluded from the success-rate denominator.
--- Pending and refunded payments are reported separately.
+--QUESTION 4: Payment Success Rate by Payment Method
 
 SELECT
     payment_method,
@@ -182,12 +171,7 @@ FROM analytics.fct_payments
 GROUP BY payment_method
 ORDER BY success_rate_percentage DESC;
 
-
 -- QUESTION 5: New vs Returning Customers Each Month
--- New customers are those making their first completed purchase in that month.
--- Returning customers purchased in an earlier month and purchased again.
--- canonical_customer_id is used to consolidate duplicate customer identities.
--- Customers are counted once per month, regardless of their number of orders.
 
 WITH first_purchase AS (
     SELECT
