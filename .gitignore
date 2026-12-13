@@ -6,9 +6,6 @@ __pycache__/
 *.py[cod]
 .venv/
 
-# Logs
-logs/*.log
-
 # IDE
 .vscode/
 
@@ -17,12 +14,13 @@ logs/*.log
 Thumbs.db
 
 # dbt generated files
-dbt_project/target/
-dbt_project/logs/
-dbt_project/dbt_packages/
+dbt_projects/retail_analytics/target/
+dbt_projects/retail_analytics/logs/
+dbt_projects/retail_analytics/dbt_packages/
 
 main-copy.py
 load-copy.py
 main-copy2.py
+main-copy-copy.py
 main-copy3.py
 db-copy.py

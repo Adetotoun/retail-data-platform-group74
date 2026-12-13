@@ -1,0 +1,29 @@
+[0m18:57:32.929130 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000219105C1E80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002190E120CD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021913023890>]}
+
+
+============================== 18:57:32.936905 | 3d3e684e-4684-4559-87bb-6beca412ccef ==============================
+[0m18:57:32.936905 [info ] [MainThread]: Running with dbt=1.12.8
+[0m18:57:32.937798 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\LG\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'invocation_command': 'dbt run --select stg_customers', 'log_path': 'logs'}
+[0m18:57:32.938609 [warn ] [MainThread]: [[33mWARNING[0m][EnvironmentVariableNamespaceDeprecation]: Deprecated
+functionality
+Found custom environment variable `DBT_ENGINE_MANAGE_STATE` in the environment.
+The prefix `DBT_ENGINE` is reserved for dbt engine environment variables. Custom
+environment variables with the prefix `DBT_ENGINE` may cause collisions and
+runtime errors.
+[0m18:57:32.939270 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': '3d3e684e-4684-4559-87bb-6beca412ccef', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021912F75940>]}
+[0m18:57:32.939913 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Users\LG\Desktop\retail-data-platform-group74\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m18:57:32.940854 [warn ] [MainThread]: [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- EnvironmentVariableNamespaceDeprecation: 1 occurrence
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[0m18:57:32.942158 [debug] [MainThread]: Command `dbt run` failed at 18:57:32.942009 after 0.22 seconds
+[0m18:57:32.942761 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002191305D370>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002191305D480>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021912DE3E50>]}
+[0m18:57:32.943202 [debug] [MainThread]: Flushing usage events
+[0m18:57:42.121003 [debug] [MainThread]: An error was encountered while trying to flush usage events

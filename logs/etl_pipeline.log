@@ -1,0 +1,430 @@
+2026-12-08 21:57:18,420 | INFO | Logging system initialized successfully
+2026-12-08 21:57:18,420 | WARNING | This is a sample warning message
+2026-12-08 22:57:29,377 | INFO | Starting retail data pipeline
+2026-12-08 22:57:29,907 | INFO | Source database engine created successfully
+2026-12-08 22:57:29,908 | INFO | Warehouse database engine created successfully
+2026-12-08 22:57:32,405 | INFO | Successfully connected to source database
+2026-12-08 22:57:32,686 | INFO | Retrieved current time from source database
+2026-12-08 22:57:32,686 | INFO | source database time: 2026-12-08 21:57:29.720132+00:00
+2026-12-08 22:57:32,806 | INFO | Successfully connected to warehouse database
+2026-12-08 22:57:32,814 | INFO | Watermark table created or verified successfully
+2026-12-08 22:57:32,814 | INFO | Starting full extraction for categories
+2026-12-08 22:57:33,301 | INFO | categories: 8 records extracted
+2026-12-08 22:57:33,644 | INFO | Starting full extraction for products
+2026-12-08 22:57:33,959 | INFO | products: 48 records extracted
+2026-12-08 22:57:34,075 | INFO | Starting incremental processing for customers
+2026-12-08 22:57:34,081 | INFO | Retrieved last watermark for customers: 2026-11-23 11:00:00+01:00
+2026-12-08 22:57:34,081 | INFO | Extracting customers records updated after 2026-11-23 10:55:00+01:00
+2026-12-08 22:57:34,247 | INFO | customers: 1 changed records extracted
+2026-12-08 22:57:34,299 | INFO | customers: 1 changed records loaded successfully
+2026-12-08 22:57:34,311 | INFO | Starting incremental processing for addresses
+2026-12-08 22:57:34,313 | INFO | Retrieved last watermark for addresses: 2026-11-23 11:00:00+01:00
+2026-12-08 22:57:34,314 | INFO | Extracting addresses records updated after 2026-11-23 10:55:00+01:00
+2026-12-08 22:57:34,459 | INFO | addresses: 1 changed records extracted
+2026-12-08 22:57:34,524 | INFO | addresses: 1 changed records loaded successfully
+2026-12-08 22:57:34,527 | INFO | Starting incremental processing for orders
+2026-12-08 22:57:34,529 | INFO | Retrieved last watermark for orders: 2026-11-23 05:26:23.138557+01:00
+2026-12-08 22:57:34,529 | INFO | Extracting orders records updated after 2026-11-23 05:21:23.138557+01:00
+2026-12-08 22:57:34,678 | INFO | orders: 10 changed records extracted
+2026-12-08 22:57:34,736 | INFO | orders: 10 changed records loaded successfully
+2026-12-08 22:57:34,738 | INFO | Starting incremental processing for payments
+2026-12-08 22:57:34,740 | INFO | Retrieved last watermark for payments: 2026-11-23 05:27:23.138557+01:00
+2026-12-08 22:57:34,740 | INFO | Extracting payments records updated after 2026-11-23 05:22:23.138557+01:00
+2026-12-08 22:57:34,895 | INFO | payments: 11 changed records extracted
+2026-12-08 22:57:35,019 | INFO | payments: 11 changed records loaded successfully
+2026-12-08 22:57:35,040 | INFO | Starting order_items processing
+2026-12-08 22:57:35,044 | INFO | Retrieved last watermark for order_items: 2026-11-23 11:00:00+01:00
+2026-12-08 22:57:35,044 | INFO | Extracting order_items updated after 2026-11-23 10:55:00+01:00
+2026-12-08 22:57:35,214 | INFO | Started incremental order_items extraction in chunks of 1000
+2026-12-08 22:57:35,217 | INFO | order_items incremental chunk 1: 25 records extracted
+2026-12-08 22:57:35,253 | INFO | order_items incremental chunk 1: 25 records loaded successfully
+2026-12-08 22:57:35,265 | INFO | Total changed order_items records loaded: 25
+2026-12-08 22:57:35,402 | INFO | 
+Data pipeline completed successfully!
+2026-12-08 23:26:31,985 | INFO | Starting retail data pipeline
+2026-12-08 23:26:32,042 | INFO | Database engine created successfully for postgres
+2026-12-08 23:26:32,043 | INFO | Database engine created successfully for retail_dw
+2026-12-08 23:26:32,044 | INFO | Source database engine created successfully
+2026-12-08 23:26:32,044 | INFO | Warehouse database engine created successfully
+2026-12-08 23:26:34,690 | INFO | Successfully connected to source database
+2026-12-08 23:26:34,966 | INFO | Retrieved current time from source database
+2026-12-08 23:26:34,967 | INFO | source database time: 2026-12-08 22:26:32.033442+00:00
+2026-12-08 23:26:35,112 | INFO | Successfully connected to warehouse database
+2026-12-08 23:26:35,125 | INFO | Watermark table is ready.
+2026-12-08 23:26:35,125 | INFO | Watermark table created or verified successfully
+2026-12-08 23:26:35,126 | INFO | Starting full extraction for categories
+2026-12-08 23:26:35,126 | INFO | Starting full extraction from categories
+2026-12-08 23:26:35,482 | INFO | Full extraction from categories completed: 8 records retrieved
+2026-12-08 23:26:35,482 | INFO | categories: 8 records extracted
+2026-12-08 23:26:35,710 | INFO | Successfully upserted 8 records into staging.categories
+2026-12-08 23:26:35,711 | INFO | Starting full extraction for products
+2026-12-08 23:26:35,711 | INFO | Starting full extraction from products
+2026-12-08 23:26:36,028 | INFO | Full extraction from products completed: 48 records retrieved
+2026-12-08 23:26:36,030 | INFO | products: 48 records extracted
+2026-12-08 23:26:36,105 | INFO | Successfully upserted 48 records into staging.products
+2026-12-08 23:26:36,106 | INFO | Starting incremental processing for customers
+2026-12-08 23:26:36,112 | INFO | Retrieved last watermark for customers: 2026-11-23 11:00:00+01:00
+2026-12-08 23:26:36,112 | INFO | Extracting customers records updated after 2026-11-23 10:55:00+01:00
+2026-12-08 23:26:36,113 | INFO | Starting incremental extraction from customers
+2026-12-08 23:26:36,291 | INFO | Incremental extraction from customers completed: 1 records retrieved
+2026-12-08 23:26:36,292 | INFO | customers: 1 changed records extracted
+2026-12-08 23:26:36,361 | INFO | Successfully upserted 1 records into staging.customers
+2026-12-08 23:26:36,361 | INFO | customers: 1 changed records loaded successfully
+2026-12-08 23:26:36,368 | INFO | Starting incremental processing for addresses
+2026-12-08 23:26:36,370 | INFO | Retrieved last watermark for addresses: 2026-11-23 11:00:00+01:00
+2026-12-08 23:26:36,371 | INFO | Extracting addresses records updated after 2026-11-23 10:55:00+01:00
+2026-12-08 23:26:36,371 | INFO | Starting incremental extraction from addresses
+2026-12-08 23:26:36,529 | INFO | Incremental extraction from addresses completed: 1 records retrieved
+2026-12-08 23:26:36,529 | INFO | addresses: 1 changed records extracted
+2026-12-08 23:26:36,572 | INFO | Successfully upserted 1 records into staging.addresses
+2026-12-08 23:26:36,572 | INFO | addresses: 1 changed records loaded successfully
+2026-12-08 23:26:36,574 | INFO | Starting incremental processing for orders
+2026-12-08 23:26:36,576 | INFO | Retrieved last watermark for orders: 2026-11-23 05:26:23.138557+01:00
+2026-12-08 23:26:36,576 | INFO | Extracting orders records updated after 2026-11-23 05:21:23.138557+01:00
+2026-12-08 23:26:36,577 | INFO | Starting incremental extraction from orders
+2026-12-08 23:26:36,755 | INFO | Incremental extraction from orders completed: 10 records retrieved
+2026-12-08 23:26:36,756 | INFO | orders: 10 changed records extracted
+2026-12-08 23:26:36,904 | INFO | Successfully upserted 10 records into staging.orders
+2026-12-08 23:26:36,905 | INFO | orders: 10 changed records loaded successfully
+2026-12-08 23:26:36,906 | INFO | Starting incremental processing for payments
+2026-12-08 23:26:36,906 | INFO | Retrieved last watermark for payments: 2026-11-23 05:27:23.138557+01:00
+2026-12-08 23:26:36,907 | INFO | Extracting payments records updated after 2026-11-23 05:22:23.138557+01:00
+2026-12-08 23:26:36,907 | INFO | Starting incremental extraction from payments
+2026-12-08 23:26:37,084 | INFO | Incremental extraction from payments completed: 11 records retrieved
+2026-12-08 23:26:37,085 | INFO | payments: 11 changed records extracted
+2026-12-08 23:26:37,183 | INFO | Successfully upserted 11 records into staging.payments
+2026-12-08 23:26:37,184 | INFO | payments: 11 changed records loaded successfully
+2026-12-08 23:26:37,185 | INFO | Starting order_items processing
+2026-12-08 23:26:37,187 | INFO | Retrieved last watermark for order_items: 2026-11-23 11:00:00+01:00
+2026-12-08 23:26:37,187 | INFO | Extracting order_items updated after 2026-11-23 10:55:00+01:00
+2026-12-08 23:26:37,188 | INFO | Starting incremental chunked extraction from order_items with chunk size 1000
+2026-12-08 23:26:37,349 | INFO | Started incremental order_items extraction in chunks of 1000
+2026-12-08 23:26:37,353 | INFO | order_items incremental chunk 1: 25 records extracted
+2026-12-08 23:26:37,395 | INFO | Successfully upserted 25 records into staging.order_items
+2026-12-08 23:26:37,396 | INFO | order_items incremental chunk 1: 25 records loaded successfully
+2026-12-08 23:26:37,401 | INFO | Total changed order_items records loaded: 25
+2026-12-08 23:26:37,535 | INFO | 
+Data pipeline completed successfully!
+2026-12-08 23:31:42,976 | INFO | Starting retail data pipeline
+2026-12-08 23:31:42,977 | INFO | Source database configuration loaded successfully
+2026-12-08 23:31:42,977 | INFO | Warehouse database configuration loaded successfully
+2026-12-08 23:31:43,010 | INFO | Database engine created successfully for postgres
+2026-12-08 23:31:43,011 | INFO | Database engine created successfully for retail_dw
+2026-12-08 23:31:43,011 | INFO | Source database engine created successfully
+2026-12-08 23:31:43,012 | INFO | Warehouse database engine created successfully
+2026-12-08 23:31:45,428 | INFO | Successfully connected to source database
+2026-12-08 23:31:45,707 | INFO | Retrieved current time from source database
+2026-12-08 23:31:45,708 | INFO | source database time: 2026-12-08 22:31:42.772573+00:00
+2026-12-08 23:31:45,816 | INFO | Successfully connected to warehouse database
+2026-12-08 23:31:45,818 | INFO | Watermark table is ready.
+2026-12-08 23:31:45,818 | INFO | Watermark table created or verified successfully
+2026-12-08 23:31:45,818 | INFO | Starting full extraction for categories
+2026-12-08 23:31:45,818 | INFO | Starting full extraction from categories
+2026-12-08 23:31:46,136 | INFO | Full extraction from categories completed: 8 records retrieved
+2026-12-08 23:31:46,137 | INFO | categories: 8 records extracted
+2026-12-08 23:31:46,276 | INFO | Successfully upserted 8 records into staging.categories
+2026-12-08 23:31:46,277 | INFO | Starting full extraction for products
+2026-12-08 23:31:46,277 | INFO | Starting full extraction from products
+2026-12-08 23:31:46,578 | INFO | Full extraction from products completed: 48 records retrieved
+2026-12-08 23:31:46,579 | INFO | products: 48 records extracted
+2026-12-08 23:31:46,677 | INFO | Successfully upserted 48 records into staging.products
+2026-12-08 23:31:46,678 | INFO | Starting incremental processing for customers
+2026-12-08 23:31:46,683 | INFO | Retrieved last watermark for customers: 2026-11-23 11:00:00+01:00
+2026-12-08 23:31:46,684 | INFO | Extracting customers records updated after 2026-11-23 10:55:00+01:00
+2026-12-08 23:31:46,684 | INFO | Starting incremental extraction from customers
+2026-12-08 23:31:46,848 | INFO | Incremental extraction from customers completed: 1 records retrieved
+2026-12-08 23:31:46,849 | INFO | customers: 1 changed records extracted
+2026-12-08 23:31:46,884 | INFO | Successfully upserted 1 records into staging.customers
+2026-12-08 23:31:46,885 | INFO | customers: 1 changed records loaded successfully
+2026-12-08 23:31:46,886 | INFO | Starting incremental processing for addresses
+2026-12-08 23:31:46,887 | INFO | Retrieved last watermark for addresses: 2026-11-23 11:00:00+01:00
+2026-12-08 23:31:46,887 | INFO | Extracting addresses records updated after 2026-11-23 10:55:00+01:00
+2026-12-08 23:31:46,887 | INFO | Starting incremental extraction from addresses
+2026-12-08 23:31:47,035 | INFO | Incremental extraction from addresses completed: 1 records retrieved
+2026-12-08 23:31:47,036 | INFO | addresses: 1 changed records extracted
+2026-12-08 23:31:47,110 | INFO | Successfully upserted 1 records into staging.addresses
+2026-12-08 23:31:47,111 | INFO | addresses: 1 changed records loaded successfully
+2026-12-08 23:31:47,113 | INFO | Starting incremental processing for orders
+2026-12-08 23:31:47,114 | INFO | Retrieved last watermark for orders: 2026-11-23 05:26:23.138557+01:00
+2026-12-08 23:31:47,114 | INFO | Extracting orders records updated after 2026-11-23 05:21:23.138557+01:00
+2026-12-08 23:31:47,115 | INFO | Starting incremental extraction from orders
+2026-12-08 23:31:47,260 | INFO | Incremental extraction from orders completed: 10 records retrieved
+2026-12-08 23:31:47,261 | INFO | orders: 10 changed records extracted
+2026-12-08 23:31:47,295 | INFO | Successfully upserted 10 records into staging.orders
+2026-12-08 23:31:47,296 | INFO | orders: 10 changed records loaded successfully
+2026-12-08 23:31:47,297 | INFO | Starting incremental processing for payments
+2026-12-08 23:31:47,298 | INFO | Retrieved last watermark for payments: 2026-11-23 05:27:23.138557+01:00
+2026-12-08 23:31:47,299 | INFO | Extracting payments records updated after 2026-11-23 05:22:23.138557+01:00
+2026-12-08 23:31:47,299 | INFO | Starting incremental extraction from payments
+2026-12-08 23:31:47,444 | INFO | Incremental extraction from payments completed: 11 records retrieved
+2026-12-08 23:31:47,445 | INFO | payments: 11 changed records extracted
+2026-12-08 23:31:47,484 | INFO | Successfully upserted 11 records into staging.payments
+2026-12-08 23:31:47,484 | INFO | payments: 11 changed records loaded successfully
+2026-12-08 23:31:47,485 | INFO | Starting order_items processing
+2026-12-08 23:31:47,486 | INFO | Retrieved last watermark for order_items: 2026-11-23 11:00:00+01:00
+2026-12-08 23:31:47,486 | INFO | Extracting order_items updated after 2026-11-23 10:55:00+01:00
+2026-12-08 23:31:47,487 | INFO | Starting incremental chunked extraction from order_items with chunk size 1000
+2026-12-08 23:31:47,640 | INFO | Started incremental order_items extraction in chunks of 1000
+2026-12-08 23:31:47,644 | INFO | order_items incremental chunk 1: 25 records extracted
+2026-12-08 23:31:47,682 | INFO | Successfully upserted 25 records into staging.order_items
+2026-12-08 23:31:47,682 | INFO | order_items incremental chunk 1: 25 records loaded successfully
+2026-12-08 23:31:47,684 | INFO | Total changed order_items records loaded: 25
+2026-12-08 23:31:47,822 | INFO | 
+Data pipeline completed successfully!
+2026-12-13 12:55:28,913 | INFO | Starting retail data pipeline
+2026-12-13 12:55:28,913 | INFO | Source database configuration loaded successfully
+2026-12-13 12:55:28,914 | INFO | Warehouse database configuration loaded successfully
+2026-12-13 12:55:29,081 | INFO | Database engine created successfully for postgres
+2026-12-13 12:55:29,082 | INFO | Database engine created successfully for retail_dw
+2026-12-13 12:55:29,082 | INFO | Source database engine created successfully
+2026-12-13 12:55:29,083 | INFO | Warehouse database engine created successfully
+2026-12-13 12:55:32,243 | INFO | Successfully connected to source database
+2026-12-13 12:55:32,519 | INFO | Retrieved current time from source database
+2026-12-13 12:55:32,519 | INFO | source database time: 2026-12-13 11:55:32.363710+00:00
+2026-12-13 12:55:32,741 | ERROR | Data pipeline failed.
+Traceback (most recent call last):
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 154, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3303, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 460, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1355, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 728, in checkout
+    rec = pool._do_get()
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 174, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 401, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 690, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 947, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 943, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\engine\create.py", line 645, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 869, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\psycopg2\__init__.py", line 135, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+psycopg2.OperationalError: connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\src\main.py", line 47, in main
+    with warehouse_engine.begin() as warehouse_connection:
+         ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\LG\AppData\Local\Programs\Python\Python314\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3243, in begin
+    with self.connect() as conn:
+         ~~~~~~~~~~~~^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3279, in connect
+    return self._connection_cls(self)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 156, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        err, dialect, engine
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2436, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 154, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3303, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 460, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1355, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 728, in checkout
+    rec = pool._do_get()
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 174, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 401, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 690, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 947, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 166, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 943, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\engine\create.py", line 645, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 869, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LG\Desktop\retail-data-platform-group74\.venv\Lib\site-packages\psycopg2\__init__.py", line 135, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-13 12:59:01,131 | INFO | Starting retail data pipeline
+2026-12-13 12:59:01,131 | INFO | Source database configuration loaded successfully
+2026-12-13 12:59:01,132 | INFO | Warehouse database configuration loaded successfully
+2026-12-13 12:59:01,156 | INFO | Database engine created successfully for postgres
+2026-12-13 12:59:01,157 | INFO | Database engine created successfully for retail_dw
+2026-12-13 12:59:01,158 | INFO | Source database engine created successfully
+2026-12-13 12:59:01,158 | INFO | Warehouse database engine created successfully
+2026-12-13 12:59:04,306 | INFO | Successfully connected to source database
+2026-12-13 12:59:04,715 | INFO | Retrieved current time from source database
+2026-12-13 12:59:04,716 | INFO | source database time: 2026-12-13 11:59:04.487974+00:00
+2026-12-13 12:59:04,887 | INFO | Successfully connected to warehouse database
+2026-12-13 12:59:04,898 | INFO | Watermark table is ready.
+2026-12-13 12:59:04,898 | INFO | Watermark table created or verified successfully
+2026-12-13 12:59:04,899 | INFO | Starting full extraction for categories
+2026-12-13 12:59:04,899 | INFO | Starting full extraction from categories
+2026-12-13 12:59:05,349 | INFO | Full extraction from categories completed: 8 records retrieved
+2026-12-13 12:59:05,350 | INFO | categories: 8 records extracted
+2026-12-13 12:59:05,570 | INFO | Successfully upserted 8 records into staging.categories
+2026-12-13 12:59:05,570 | INFO | Starting full extraction for products
+2026-12-13 12:59:05,570 | INFO | Starting full extraction from products
+2026-12-13 12:59:06,006 | INFO | Full extraction from products completed: 48 records retrieved
+2026-12-13 12:59:06,007 | INFO | products: 48 records extracted
+2026-12-13 12:59:06,053 | INFO | Successfully upserted 48 records into staging.products
+2026-12-13 12:59:06,053 | INFO | Starting incremental processing for customers
+2026-12-13 12:59:06,058 | INFO | Retrieved last watermark for customers: 2026-11-23 11:00:00+01:00
+2026-12-13 12:59:06,058 | INFO | Extracting customers records updated after 2026-11-23 10:55:00+01:00
+2026-12-13 12:59:06,058 | INFO | Starting incremental extraction from customers
+2026-12-13 12:59:06,232 | INFO | Incremental extraction from customers completed: 1 records retrieved
+2026-12-13 12:59:06,232 | INFO | customers: 1 changed records extracted
+2026-12-13 12:59:06,253 | INFO | Successfully upserted 1 records into staging.customers
+2026-12-13 12:59:06,254 | INFO | customers: 1 changed records loaded successfully
+2026-12-13 12:59:06,263 | INFO | Starting incremental processing for addresses
+2026-12-13 12:59:06,264 | INFO | Retrieved last watermark for addresses: 2026-11-23 11:00:00+01:00
+2026-12-13 12:59:06,264 | INFO | Extracting addresses records updated after 2026-11-23 10:55:00+01:00
+2026-12-13 12:59:06,264 | INFO | Starting incremental extraction from addresses
+2026-12-13 12:59:06,466 | INFO | Incremental extraction from addresses completed: 1 records retrieved
+2026-12-13 12:59:06,466 | INFO | addresses: 1 changed records extracted
+2026-12-13 12:59:06,489 | INFO | Successfully upserted 1 records into staging.addresses
+2026-12-13 12:59:06,489 | INFO | addresses: 1 changed records loaded successfully
+2026-12-13 12:59:06,490 | INFO | Starting incremental processing for orders
+2026-12-13 12:59:06,491 | INFO | Retrieved last watermark for orders: 2026-11-23 05:26:23.138557+01:00
+2026-12-13 12:59:06,491 | INFO | Extracting orders records updated after 2026-11-23 05:21:23.138557+01:00
+2026-12-13 12:59:06,491 | INFO | Starting incremental extraction from orders
+2026-12-13 12:59:06,690 | INFO | Incremental extraction from orders completed: 10 records retrieved
+2026-12-13 12:59:06,691 | INFO | orders: 10 changed records extracted
+2026-12-13 12:59:06,721 | INFO | Successfully upserted 10 records into staging.orders
+2026-12-13 12:59:06,721 | INFO | orders: 10 changed records loaded successfully
+2026-12-13 12:59:06,723 | INFO | Starting incremental processing for payments
+2026-12-13 12:59:06,723 | INFO | Retrieved last watermark for payments: 2026-11-23 05:27:23.138557+01:00
+2026-12-13 12:59:06,724 | INFO | Extracting payments records updated after 2026-11-23 05:22:23.138557+01:00
+2026-12-13 12:59:06,724 | INFO | Starting incremental extraction from payments
+2026-12-13 12:59:06,903 | INFO | Incremental extraction from payments completed: 11 records retrieved
+2026-12-13 12:59:06,904 | INFO | payments: 11 changed records extracted
+2026-12-13 12:59:06,943 | INFO | Successfully upserted 11 records into staging.payments
+2026-12-13 12:59:06,943 | INFO | payments: 11 changed records loaded successfully
+2026-12-13 12:59:06,944 | INFO | Starting order_items processing
+2026-12-13 12:59:06,945 | INFO | Retrieved last watermark for order_items: 2026-11-23 11:00:00+01:00
+2026-12-13 12:59:06,945 | INFO | Extracting order_items updated after 2026-11-23 10:55:00+01:00
+2026-12-13 12:59:06,946 | INFO | Starting incremental chunked extraction from order_items with chunk size 1000
+2026-12-13 12:59:07,229 | INFO | Started incremental order_items extraction in chunks of 1000
+2026-12-13 12:59:07,237 | INFO | order_items incremental chunk 1: 25 records extracted
+2026-12-13 12:59:07,282 | INFO | Successfully upserted 25 records into staging.order_items
+2026-12-13 12:59:07,282 | INFO | order_items incremental chunk 1: 25 records loaded successfully
+2026-12-13 12:59:07,283 | INFO | Total changed order_items records loaded: 25
+2026-12-13 12:59:07,285 | INFO | Watermark saved for order_items
+2026-12-13 12:59:07,286 | INFO | order_items watermark updated successfully to 2026-12-13 04:26:23.138557+00:00
+2026-12-13 12:59:07,429 | INFO | Data pipeline completed successfully!
+2026-12-13 14:00:28,426 | INFO | Starting retail data pipeline
+2026-12-13 14:00:28,427 | INFO | Source database configuration loaded successfully
+2026-12-13 14:00:28,427 | INFO | Warehouse database configuration loaded successfully
+2026-12-13 14:00:28,468 | INFO | Database engine created successfully for postgres
+2026-12-13 14:00:28,468 | INFO | Database engine created successfully for retail_dw
+2026-12-13 14:00:28,469 | INFO | Source database engine created successfully
+2026-12-13 14:00:28,469 | INFO | Warehouse database engine created successfully
+2026-12-13 14:00:33,593 | INFO | Successfully connected to source database
+2026-12-13 14:00:33,865 | INFO | Retrieved current time from source database
+2026-12-13 14:00:33,865 | INFO | source database time: 2026-12-13 13:00:33.752114+00:00
+2026-12-13 14:00:34,015 | INFO | Successfully connected to warehouse database
+2026-12-13 14:00:34,020 | INFO | Watermark table is ready.
+2026-12-13 14:00:34,020 | INFO | Watermark table created or verified successfully
+2026-12-13 14:00:34,020 | INFO | Starting full extraction for categories
+2026-12-13 14:00:34,021 | INFO | Starting full extraction from categories
+2026-12-13 14:00:34,356 | INFO | Full extraction from categories completed: 8 records retrieved
+2026-12-13 14:00:34,357 | INFO | categories: 8 records extracted
+2026-12-13 14:00:34,494 | INFO | Successfully upserted 8 records into staging.categories
+2026-12-13 14:00:34,494 | INFO | Starting full extraction for products
+2026-12-13 14:00:34,494 | INFO | Starting full extraction from products
+2026-12-13 14:00:35,174 | INFO | Full extraction from products completed: 48 records retrieved
+2026-12-13 14:00:35,176 | INFO | products: 48 records extracted
+2026-12-13 14:00:35,229 | INFO | Successfully upserted 48 records into staging.products
+2026-12-13 14:00:35,229 | INFO | Starting incremental processing for customers
+2026-12-13 14:00:35,233 | INFO | Retrieved last watermark for customers: 2026-11-23 11:00:00+01:00
+2026-12-13 14:00:35,234 | INFO | Extracting customers records updated after 2026-11-23 10:55:00+01:00
+2026-12-13 14:00:35,234 | INFO | Starting incremental extraction from customers
+2026-12-13 14:00:35,386 | INFO | Incremental extraction from customers completed: 1 records retrieved
+2026-12-13 14:00:35,387 | INFO | customers: 1 changed records extracted
+2026-12-13 14:00:35,404 | INFO | Successfully upserted 1 records into staging.customers
+2026-12-13 14:00:35,404 | INFO | customers: 1 changed records loaded successfully
+2026-12-13 14:00:35,409 | INFO | Starting incremental processing for addresses
+2026-12-13 14:00:35,410 | INFO | Retrieved last watermark for addresses: 2026-11-23 11:00:00+01:00
+2026-12-13 14:00:35,411 | INFO | Extracting addresses records updated after 2026-11-23 10:55:00+01:00
+2026-12-13 14:00:35,411 | INFO | Starting incremental extraction from addresses
+2026-12-13 14:00:35,564 | INFO | Incremental extraction from addresses completed: 1 records retrieved
+2026-12-13 14:00:35,565 | INFO | addresses: 1 changed records extracted
+2026-12-13 14:00:35,592 | INFO | Successfully upserted 1 records into staging.addresses
+2026-12-13 14:00:35,592 | INFO | addresses: 1 changed records loaded successfully
+2026-12-13 14:00:35,594 | INFO | Starting incremental processing for orders
+2026-12-13 14:00:35,595 | INFO | Retrieved last watermark for orders: 2026-11-23 05:26:23.138557+01:00
+2026-12-13 14:00:35,595 | INFO | Extracting orders records updated after 2026-11-23 05:21:23.138557+01:00
+2026-12-13 14:00:35,595 | INFO | Starting incremental extraction from orders
+2026-12-13 14:00:35,759 | INFO | Incremental extraction from orders completed: 10 records retrieved
+2026-12-13 14:00:35,760 | INFO | orders: 10 changed records extracted
+2026-12-13 14:00:35,784 | INFO | Successfully upserted 10 records into staging.orders
+2026-12-13 14:00:35,785 | INFO | orders: 10 changed records loaded successfully
+2026-12-13 14:00:35,785 | INFO | Starting incremental processing for payments
+2026-12-13 14:00:35,786 | INFO | Retrieved last watermark for payments: 2026-11-23 05:27:23.138557+01:00
+2026-12-13 14:00:35,786 | INFO | Extracting payments records updated after 2026-11-23 05:22:23.138557+01:00
+2026-12-13 14:00:35,787 | INFO | Starting incremental extraction from payments
+2026-12-13 14:00:35,956 | INFO | Incremental extraction from payments completed: 11 records retrieved
+2026-12-13 14:00:35,957 | INFO | payments: 11 changed records extracted
+2026-12-13 14:00:36,003 | INFO | Successfully upserted 11 records into staging.payments
+2026-12-13 14:00:36,003 | INFO | payments: 11 changed records loaded successfully
+2026-12-13 14:00:36,004 | INFO | Starting order_items processing
+2026-12-13 14:00:36,006 | INFO | Retrieved last watermark for order_items: 2026-12-13 05:26:23.138557+01:00
+2026-12-13 14:00:36,006 | INFO | Extracting order_items updated after 2026-12-13 05:21:23.138557+01:00
+2026-12-13 14:00:36,006 | INFO | Starting incremental chunked extraction from order_items with chunk size 1000
+2026-12-13 14:00:36,158 | INFO | Started incremental order_items extraction in chunks of 1000
+2026-12-13 14:00:36,164 | INFO | order_items incremental chunk 1: 15 records extracted
+2026-12-13 14:00:36,190 | INFO | Successfully upserted 15 records into staging.order_items
+2026-12-13 14:00:36,190 | INFO | order_items incremental chunk 1: 15 records loaded successfully
+2026-12-13 14:00:36,192 | INFO | Total changed order_items records loaded: 15
+2026-12-13 14:00:36,336 | INFO | Data pipeline completed successfully!
